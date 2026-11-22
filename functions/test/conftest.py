@@ -7,7 +7,7 @@ import pytest
 
 FUNCTIONS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(FUNCTIONS / "api"))
-sys.path.insert(0, str(FUNCTIONS / "pre_traffic"))
+sys.path.insert(0, str(FUNCTIONS / "code_deploy"))
 
 clients = {}
 sys.modules["boto3"] = SimpleNamespace(client=lambda service: clients[service])
