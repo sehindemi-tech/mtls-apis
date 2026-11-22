@@ -23,17 +23,17 @@ locals {
   ci_roles = {
     terraform_plan = {
       description    = "Read-only terraform plan"
-      subjects       = ["repo:${local.org}@200602600/mtls-apis@1466540143:*"]
+      subjects       = ["repo:${local.org}@200602600/mtls-apis@1466540143:environment:development"]
       managed_policy = "ReadOnlyAccess"
     }
     terraform_apply = {
       description    = "terraform apply role}"
-      subjects       = ["repo:${local.org}@200602600/mtls-apis@1466540143:*"]
+      subjects       = ["repo:${local.org}@200602600/mtls-apis@1466540143:environment:development"]
       managed_policy = "AdministratorAccess"
     }
     terraform_destroy = {
       description    = "terraform destroy role"
-      subjects       = ["repo:${local.org}@200602600/mtls-apis@1466540143:*"]
+      subjects       = ["repo:${local.org}@200602600/mtls-apis@1466540143:environment:development"]
       managed_policy = "AdministratorAccess"
     }
   }
