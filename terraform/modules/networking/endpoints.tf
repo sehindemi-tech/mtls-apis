@@ -35,11 +35,14 @@ resource "aws_vpc_endpoint" "interface_endpoint" {
 }
 
 resource "aws_security_group" "interface_endpoints" {
-  name        = "${local.name_prefix}-endpoints"
+  name_prefix = "${local.name_prefix}-endpoints-"
   description = "Interface VPC endpoint ENIs"
   vpc_id      = aws_vpc.this.id
 
   tags = {
     Name = "${local.name_prefix}-endpoints"
+  }
+  lifecycle {
+    create_before_destroy = true
   }
 }
