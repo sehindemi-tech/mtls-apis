@@ -8,3 +8,5 @@ vpc_settings = {
   enable_dns_hostnames    = true
   private_netmask_length  = 24
 }
+
+private_zone_name = "sehindemi-tech.internal"
