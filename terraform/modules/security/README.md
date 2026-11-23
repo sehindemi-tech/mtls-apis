@@ -24,7 +24,7 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [aws_acm_certificate.server](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/acm_certificate) | resource |
+| [aws_acm_certificate.server_cert](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/acm_certificate) | resource |
 | [aws_kms_alias.main](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/kms_alias) | resource |
 | [aws_kms_key.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/kms_key) | resource |
 | [tls_cert_request.client](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/cert_request) | resource |
