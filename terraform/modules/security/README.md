@@ -26,7 +26,9 @@ No modules.
 |------|------|
 | [aws_acm_certificate.server_cert](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/acm_certificate) | resource |
 | [aws_iam_role.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
+| [aws_iam_role.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
 | [aws_iam_role_policy.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy) | resource |
+| [aws_iam_role_policy.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy) | resource |
 | [aws_kms_alias.main](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/kms_alias) | resource |
 | [aws_kms_key.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/kms_key) | resource |
 | [aws_secretsmanager_secret.api_allowed_clients](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret) | resource |
@@ -45,6 +47,7 @@ No modules.
 | [aws_iam_policy_document.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.kms](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.lambda_assume](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_partition.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/partition) | data source |
 
 ## Inputs

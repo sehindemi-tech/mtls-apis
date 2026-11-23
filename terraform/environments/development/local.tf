@@ -55,7 +55,8 @@ locals {
 
 locals {
   function_names = {
-    api = "${local.name_prefix}-api"
+    api   = "${local.name_prefix}-api"
+    probe = "${local.name_prefix}-probe"
   }
   log_group_names = merge(
     { for role, name in local.function_names : role => "/aws/lambda/${name}" },
