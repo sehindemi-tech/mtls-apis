@@ -16,3 +16,10 @@ module "security" {
   vpc_id                     = module.networking.vpc_id
   endpoint_security_group_id = module.networking.endpoint_security_group_id
 }
+
+module "observability" {
+  source             = "../../modules/observability"
+  log_group_names    = local.log_group_names
+  log_retention_days = local.log_retention_days
+  kms_key_arn        = module.security.kms_key_arn
+}

@@ -15,6 +15,7 @@ No providers.
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_networking"></a> [networking](#module\_networking) | ../../modules/networking | n/a |
+| <a name="module_observability"></a> [observability](#module\_observability) | ../../modules/observability | n/a |
 | <a name="module_security"></a> [security](#module\_security) | ../../modules/security | n/a |
 
 ## Resources

@@ -68,3 +68,11 @@ locals {
     }
   )
 }
+
+
+
+#### Observability
+locals {
+  log_retention_days = 7
+
+}
