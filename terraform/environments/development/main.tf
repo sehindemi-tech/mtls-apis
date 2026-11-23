@@ -11,4 +11,5 @@ module "security" {
   ca_cert_settings         = local.ca_cert_settings
   client_cert_settings     = local.client_cert_settings
   server_cert_settings     = local.server_cert_settings
+  allowed_client_subjects  = [local.client_subject]
 }

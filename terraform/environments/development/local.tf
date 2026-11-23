@@ -1,9 +1,10 @@
 locals {
   # org         = "sehindemi-tech"
-  workload    = "mtls-private-api"
-  project     = "mtls-private-api"
-  environment = "development"
-  region      = "eu-west-2"
+  organization = "Sehindemi Tech"
+  workload     = "mtls-private-api"
+  project      = "mtls-private-api"
+  environment  = "development"
+  region       = "eu-west-2"
   # partition   = data.aws_partition.current.partition
   name_prefix = "${local.workload}-${local.environment}"
 }
@@ -28,6 +29,7 @@ locals {
 locals {
   kms_deletion_window_days = 7
   # api_fqdn                 = "api.${local.private_zone_name}"
+  client_subject = "CN=${local.client_cert_settings.client_common_name},O=${local.organization}"
 }
 
 #pki settings
