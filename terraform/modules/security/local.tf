@@ -1,5 +1,5 @@
 locals {
-  # org         = "sehindemi-tech"
+  org      = "sehindemi-tech"
   workload = "mtls-private-api"
   # project     = "mtls-private-api"
   environment = "dev"

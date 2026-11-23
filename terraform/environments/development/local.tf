@@ -19,9 +19,36 @@ locals {
   }
 }
 
+##Networking
+locals {
+  private_zone_name = "sehindemi-tech.internal"
+}
+
 ##Security
 locals {
   kms_deletion_window_days = 7
+  # api_fqdn                 = "api.${local.private_zone_name}"
+}
+
+#pki settings
+locals {
+  ca_cert_settings = {
+    validity_hours      = 26280 # 3 years validity
+    early_renewal_hours = 3360  # 140 days early renewal
+  }
+
+  client_cert_settings = {
+    validity_hours      = 2160 # 90 days validity
+    early_renewal_hours = 336  # 14 days early renewal
+    client_common_name  = "client-test-server"
+  }
+
+  server_cert_settings = {
+    validity_hours      = 2160 # 90 days validity
+    early_renewal_hours = 336  # 14 days early renewal
+    server_common_name  = "api.${local.private_zone_name}"
+    server_dns_names    = ["api.${local.private_zone_name}"]
+  }
 }
 
 locals {

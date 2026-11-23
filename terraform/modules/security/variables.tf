@@ -6,6 +6,28 @@ variable "kms_deletion_window_days" {
 variable "log_group_names" {
   description = "Log group names by role."
   type        = map(string)
+}
 
+variable "server_cert_settings" {
+  type = object({
+    server_common_name  = string
+    server_dns_names    = list(string)
+    validity_hours      = number
+    early_renewal_hours = number
+  })
+}
 
+variable "ca_cert_settings" {
+  type = object({
+    validity_hours      = number
+    early_renewal_hours = number
+  })
+}
+
+variable "client_cert_settings" {
+  type = object({
+    validity_hours      = number
+    early_renewal_hours = number
+    client_common_name  = string
+  })
 }

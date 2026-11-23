@@ -1,11 +1,14 @@
 module "networking" {
   source            = "../../modules/networking"
   vpc_settings      = var.vpc_settings
-  private_zone_name = var.private_zone_name
+  private_zone_name = local.private_zone_name
 }
 
 module "security" {
   source                   = "../../modules/security"
   kms_deletion_window_days = local.kms_deletion_window_days
   log_group_names          = local.log_group_names
+  ca_cert_settings         = local.ca_cert_settings
+  client_cert_settings     = local.client_cert_settings
+  server_cert_settings     = local.server_cert_settings
 }

@@ -20,11 +20,4 @@ variable "vpc_settings" {
     private_netmask_length  = number
   })
 }
-
-variable "private_zone_name" {
-  description = "The name of the private Route 53 hosted zone."
-  type        = string
-}
-
-
 ##Security
