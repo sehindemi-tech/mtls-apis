@@ -21,7 +21,7 @@ resource "tls_self_signed_cert" "ca" {
 
   allowed_uses = [
     "cert_signing",
-    "crl_signing",
+    "crl_signing"
   ]
 }
 
@@ -53,7 +53,7 @@ resource "tls_locally_signed_cert" "server" {
   allowed_uses = [
     "digital_signature",
     "key_encipherment",
-    "server_auth",
+    "server_auth"
   ]
 
   lifecycle {
@@ -91,7 +91,7 @@ resource "tls_locally_signed_cert" "client" {
 
   allowed_uses = [
     "digital_signature",
-    "client_auth",
+    "client_auth"
   ]
 
   lifecycle {
