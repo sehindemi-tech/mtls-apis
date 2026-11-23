@@ -5,12 +5,14 @@ module "networking" {
 }
 
 module "security" {
-  source                   = "../../modules/security"
-  kms_deletion_window_days = local.kms_deletion_window_days
-  log_group_names          = local.log_group_names
-  ca_cert_settings         = local.ca_cert_settings
-  client_cert_settings     = local.client_cert_settings
-  server_cert_settings     = local.server_cert_settings
-  allowed_client_subjects  = [local.client_subject]
-  function_names           = local.function_names
+  source                     = "../../modules/security"
+  kms_deletion_window_days   = local.kms_deletion_window_days
+  log_group_names            = local.log_group_names
+  ca_cert_settings           = local.ca_cert_settings
+  client_cert_settings       = local.client_cert_settings
+  server_cert_settings       = local.server_cert_settings
+  allowed_client_subjects    = [local.client_subject]
+  function_names             = local.function_names
+  vpc_id                     = module.networking.vpc_id
+  endpoint_security_group_id = module.networking.endpoint_security_group_id
 }

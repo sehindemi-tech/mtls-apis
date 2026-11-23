@@ -35,6 +35,9 @@ No modules.
 | [aws_secretsmanager_secret.client_credentials](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret) | resource |
 | [aws_secretsmanager_secret_version.client_credentials](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret_version) | resource |
 | [aws_secretsmanager_secret_version.config](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret_version) | resource |
+| [aws_security_group.lambda_api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/security_group) | resource |
+| [aws_vpc_security_group_egress_rule.lambda_api_egress_to_vpc_endpoints](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_egress_rule) | resource |
+| [aws_vpc_security_group_ingress_rule.vpc_endpoints_ingress_from_lambda_api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [tls_cert_request.client](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/cert_request) | resource |
 | [tls_cert_request.server](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/cert_request) | resource |
 | [tls_locally_signed_cert.client](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/locally_signed_cert) | resource |
@@ -57,10 +60,12 @@ No modules.
 | <a name="input_allowed_client_subjects"></a> [allowed\_client\_subjects](#input\_allowed\_client\_subjects) | Client certificate subjects the API function accepts. | `list(string)` | n/a | yes |
 | <a name="input_ca_cert_settings"></a> [ca\_cert\_settings](#input\_ca\_cert\_settings) | n/a | <pre>object({<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>  })</pre> | n/a | yes |
 | <a name="input_client_cert_settings"></a> [client\_cert\_settings](#input\_client\_cert\_settings) | n/a | <pre>object({<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>    client_common_name  = string<br/>  })</pre> | n/a | yes |
+| <a name="input_endpoint_security_group_id"></a> [endpoint\_security\_group\_id](#input\_endpoint\_security\_group\_id) | The ID of the endpoint security group | `string` | n/a | yes |
 | <a name="input_function_names"></a> [function\_names](#input\_function\_names) | Mapping of function names | `map(string)` | n/a | yes |
 | <a name="input_kms_deletion_window_days"></a> [kms\_deletion\_window\_days](#input\_kms\_deletion\_window\_days) | Number of days before the KMS key is deleted | `number` | n/a | yes |
 | <a name="input_log_group_names"></a> [log\_group\_names](#input\_log\_group\_names) | Log group names by role. | `map(string)` | n/a | yes |
 | <a name="input_server_cert_settings"></a> [server\_cert\_settings](#input\_server\_cert\_settings) | n/a | <pre>object({<br/>    server_common_name  = string<br/>    server_dns_names    = list(string)<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>  })</pre> | n/a | yes |
+| <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | The ID of the VPC | `string` | n/a | yes |
 
 ## Outputs
 

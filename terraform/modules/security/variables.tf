@@ -36,3 +36,14 @@ variable "function_names" {
   description = "Mapping of function names"
   type        = map(string)
 }
+
+
+variable "vpc_id" {
+  description = "The ID of the VPC"
+  type        = string
+}
+
+variable "endpoint_security_group_id" {
+  description = "The ID of the endpoint security group"
+  type        = string
+}
