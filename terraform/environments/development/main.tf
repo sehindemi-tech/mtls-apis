@@ -12,4 +12,5 @@ module "security" {
   client_cert_settings     = local.client_cert_settings
   server_cert_settings     = local.server_cert_settings
   allowed_client_subjects  = [local.client_subject]
+  function_names           = local.function_names
 }

@@ -54,10 +54,16 @@ locals {
 }
 
 locals {
-  log_group_names = {
-    flow           = "/${local.name_prefix}/vpc-flow-logs"
-    dns            = "/${local.name_prefix}/resolver-query-logs"
-    alb_access     = "/${local.name_prefix}/alb-access-logs"
-    alb_connection = "/${local.name_prefix}/alb-connection-logs"
+  function_names = {
+    api = "${local.name_prefix}-api"
   }
+  log_group_names = merge(
+    { for role, name in local.function_names : role => "/aws/lambda/${name}" },
+    {
+      flow           = "/${local.name_prefix}/vpc-flow-logs"
+      dns            = "/${local.name_prefix}/resolver-query-logs"
+      alb_access     = "/${local.name_prefix}/alb-access-logs"
+      alb_connection = "/${local.name_prefix}/alb-connection-logs"
+    }
+  )
 }

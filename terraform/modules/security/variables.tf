@@ -31,3 +31,8 @@ variable "client_cert_settings" {
     client_common_name  = string
   })
 }
+
+variable "function_names" {
+  description = "Mapping of function names"
+  type        = map(string)
+}
