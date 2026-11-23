@@ -47,3 +47,9 @@ variable "endpoint_security_group_id" {
   description = "The ID of the endpoint security group"
   type        = string
 }
+
+
+variable "dns_firewall_allowed_domains" {
+  description = "List of allowed DNS domains for the firewall"
+  type        = list(string)
+}

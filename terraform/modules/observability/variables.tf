@@ -1,3 +1,13 @@
+variable "vpc_id" {
+  description = "ID of the VPC"
+  type        = string
+}
+
+variable "flow_logs_role_arn" {
+  description = "ARN of the IAM role for VPC flow logs"
+  type        = string
+}
+
 variable "log_group_names" {
   description = "Log group names by role."
   type        = map(string)
