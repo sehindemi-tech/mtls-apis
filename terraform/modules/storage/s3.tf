@@ -24,7 +24,7 @@ resource "aws_s3_bucket" "this" {
   for_each = local.buckets
 
   bucket        = each.value.name
-  force_destroy = true
+  force_destroy = each.value.force_destroy
 }
 
 resource "aws_s3_bucket_public_access_block" "this" {
@@ -68,12 +68,13 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
     apply_server_side_encryption_by_default {
       sse_algorithm = "AES256"
     }
+    blocked_encryption_types = ["SSE-C"]
   }
 }
 
 
 resource "aws_s3_bucket_lifecycle_configuration" "this" {
-  for_each = local.buckets
+  for_each = { for key, bucket in local.buckets : key => bucket if bucket.expiration_days != null }
 
   bucket = aws_s3_bucket.this[each.key].id
 

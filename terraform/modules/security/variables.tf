@@ -53,3 +53,8 @@ variable "dns_firewall_allowed_domains" {
   description = "List of allowed DNS domains for the firewall"
   type        = list(string)
 }
+
+variable "name_prefix" {
+  description = "The name prefix for resources"
+  type        = string
+}

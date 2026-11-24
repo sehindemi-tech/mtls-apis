@@ -1,5 +1,5 @@
 resource "aws_route53_zone" "private" {
-  name    = "${local.environment}.${var.private_zone_name}"
+  name    = var.private_zone_name
   comment = "${local.name_prefix} private zone."
 
   vpc {

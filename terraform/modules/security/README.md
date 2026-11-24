@@ -75,6 +75,7 @@ No modules.
 | <a name="input_function_names"></a> [function\_names](#input\_function\_names) | Mapping of function names | `map(string)` | n/a | yes |
 | <a name="input_kms_deletion_window_days"></a> [kms\_deletion\_window\_days](#input\_kms\_deletion\_window\_days) | Number of days before the KMS key is deleted | `number` | n/a | yes |
 | <a name="input_log_group_names"></a> [log\_group\_names](#input\_log\_group\_names) | Log group names by role. | `map(string)` | n/a | yes |
+| <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | The name prefix for resources | `string` | n/a | yes |
 | <a name="input_server_cert_settings"></a> [server\_cert\_settings](#input\_server\_cert\_settings) | n/a | <pre>object({<br/>    server_common_name  = string<br/>    server_dns_names    = list(string)<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>  })</pre> | n/a | yes |
 | <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | The ID of the VPC | `string` | n/a | yes |
 
@@ -82,6 +83,9 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_api_allowed_clients_secret_arn"></a> [api\_allowed\_clients\_secret\_arn](#output\_api\_allowed\_clients\_secret\_arn) | ARN of the API allowed clients configuration secret |
+| <a name="output_api_role_arn"></a> [api\_role\_arn](#output\_api\_role\_arn) | ARN of the IAM role for the API Lambda function |
+| <a name="output_api_security_group_id"></a> [api\_security\_group\_id](#output\_api\_security\_group\_id) | ID of the security group for the API Lambda function |
 | <a name="output_ca_certificate_pem"></a> [ca\_certificate\_pem](#output\_ca\_certificate\_pem) | The CA certificate in PEM format |
 | <a name="output_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#output\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs |
 | <a name="output_kms_key_arn"></a> [kms\_key\_arn](#output\_kms\_key\_arn) | ARN of the KMS key |

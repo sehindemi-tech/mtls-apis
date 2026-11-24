@@ -3,7 +3,7 @@ locals {
   organization = "Sehindemi Tech"
   workload     = "mtls-private-api"
   project      = "mtls-private-api"
-  environment  = "development"
+  environment  = "dev"
   region       = "eu-west-2"
   # partition   = data.aws_partition.current.partition
   name_prefix = "${local.workload}-${local.environment}"
@@ -22,7 +22,8 @@ locals {
 
 ##Networking
 locals {
-  private_zone_name = "sehindemi-tech.internal"
+  private_zone_name = "${local.environment}.sehindemi-tech.internal"
+  api_dns_name      = "api.${local.private_zone_name}"
 }
 
 ##Security
@@ -49,8 +50,8 @@ locals {
   server_cert_settings = {
     validity_hours      = 2160 # 90 days validity
     early_renewal_hours = 336  # 14 days early renewal
-    server_common_name  = "api.${local.private_zone_name}"
-    server_dns_names    = ["api.${local.private_zone_name}"]
+    server_common_name  = local.api_dns_name
+    server_dns_names    = [local.api_dns_name]
   }
 }
 
@@ -70,9 +71,34 @@ locals {
   )
 }
 
-
-
 #### Observability
 locals {
   log_retention_days = 7
 }
+
+##Compute
+# locals {
+#   api_lambda_settings = {
+#     source_dir      = "${path.module}/../../../functions/api"
+#     function_name   = local.function_names["api"]
+#     api_role_arn    = module.security.api_role_arn
+#     runtime         = "python3.13"
+#     memory_size     = 128
+#     timeout_seconds = 30
+#     vpc_config = {
+#       subnet_ids         = module.networking.private_subnet_ids
+#       security_group_ids = [module.security.api_security_group_id]
+#     }
+#     environment = {
+#       variables = {
+#         CONFIG_SECRET_ARN = module.security.api_allowed_clients_secret_arn
+#       }
+#     }
+#     logging_config = {
+#       log_format            = "JSON"
+#       application_log_level = "INFO"
+#       system_log_level      = "INFO"
+#       log_group             = local.log_group_names["api"]
+#     }
+#   }
+# }

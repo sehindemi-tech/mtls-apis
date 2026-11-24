@@ -4,6 +4,10 @@ resource "aws_iam_role" "api" {
   name_prefix        = "${var.function_names["api"]}-exec-"
   description        = "Execution role for ${var.function_names["api"]}"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 data "aws_iam_policy_document" "lambda_assume" {
@@ -74,6 +78,10 @@ resource "aws_iam_role" "probe" {
   name_prefix        = "${var.function_names["probe"]}-ex-"
   description        = "Execution role for mtls-probe"
   assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 data "aws_iam_policy_document" "probe" {
