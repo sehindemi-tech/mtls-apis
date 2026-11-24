@@ -6,11 +6,15 @@
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.16.0 |
+| <a name="requirement_archive"></a> [archive](#requirement\_archive) | 2.8.1 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | 6.36.0 |
 
 ## Providers
 
-No providers.
+| Name | Version |
+|------|---------|
+| <a name="provider_archive"></a> [archive](#provider\_archive) | 2.8.1 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.36.0 |
 
 ## Modules
 
@@ -18,11 +22,17 @@ No modules.
 
 ## Resources
 
-No resources.
+| Name | Type |
+|------|------|
+| [aws_lambda_alias.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lambda_alias) | resource |
+| [aws_lambda_function.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lambda_function) | resource |
+| [archive_file.api](https://registry.terraform.io/providers/hashicorp/archive/2.8.1/docs/data-sources/file) | data source |
 
 ## Inputs
 
-No inputs.
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_api_lambda_settings"></a> [api\_lambda\_settings](#input\_api\_lambda\_settings) | Settings for the API Lambda function | <pre>object({<br/>    function_name = string<br/>    source_dir    = string<br/>    api_role_arn  = string<br/>    runtime       = string<br/>    memory_size   = number<br/><br/>    timeout_seconds = number<br/>    vpc_config = object({<br/>      subnet_ids         = list(string)<br/>      security_group_ids = list(string)<br/>    })<br/>    environment = object({<br/>      variables = object({<br/>        CONFIG_SECRET_ARN = string<br/>      })<br/>    })<br/>    logging_config = object({<br/>      log_format            = string<br/>      application_log_level = string<br/>      system_log_level      = string<br/>      log_group             = string<br/>    })<br/>  })</pre> | n/a | yes |
 
 ## Outputs
 

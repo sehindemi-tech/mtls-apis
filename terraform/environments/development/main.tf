@@ -30,12 +30,11 @@ module "observability" {
   flow_logs_role_arn = module.security.flow_logs_role_arn
 }
 
-# module "compute" {
-#   source         = "../../modules/compute"
-#   environment    = local.environment
-
-#   api_lambda_settings = local.api_lambda_settings
-# }
+module "compute" {
+  source = "../../modules/compute"
+  # name_prefix         = local.name_prefix
+  api_lambda_settings = local.api_lambda_settings
+}
 
 module "storage" {
   source             = "../../modules/storage"

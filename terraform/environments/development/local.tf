@@ -5,8 +5,7 @@ locals {
   project      = "mtls-private-api"
   environment  = "dev"
   region       = "eu-west-2"
-  # partition   = data.aws_partition.current.partition
-  name_prefix = "${local.workload}-${local.environment}"
+  name_prefix  = "${local.workload}-${local.environment}"
 }
 
 locals {
@@ -28,8 +27,7 @@ locals {
 
 ##Security
 locals {
-  kms_deletion_window_days = 7
-  # api_fqdn                 = "api.${local.private_zone_name}"
+  kms_deletion_window_days     = 7
   client_subject               = "CN=${local.client_cert_settings.client_common_name},O=${local.organization}"
   dns_firewall_allowed_domains = ["amazonaws.com.", "*.amazonaws.com.", "${local.private_zone_name}.", "*.${local.private_zone_name}."]
 }
@@ -77,28 +75,28 @@ locals {
 }
 
 ##Compute
-# locals {
-#   api_lambda_settings = {
-#     source_dir      = "${path.module}/../../../functions/api"
-#     function_name   = local.function_names["api"]
-#     api_role_arn    = module.security.api_role_arn
-#     runtime         = "python3.13"
-#     memory_size     = 128
-#     timeout_seconds = 30
-#     vpc_config = {
-#       subnet_ids         = module.networking.private_subnet_ids
-#       security_group_ids = [module.security.api_security_group_id]
-#     }
-#     environment = {
-#       variables = {
-#         CONFIG_SECRET_ARN = module.security.api_allowed_clients_secret_arn
-#       }
-#     }
-#     logging_config = {
-#       log_format            = "JSON"
-#       application_log_level = "INFO"
-#       system_log_level      = "INFO"
-#       log_group             = local.log_group_names["api"]
-#     }
-#   }
-# }
+locals {
+  api_lambda_settings = {
+    source_dir      = "${path.module}/../../../functions/api"
+    function_name   = local.function_names["api"]
+    api_role_arn    = module.security.api_role_arn
+    runtime         = "python3.13"
+    memory_size     = 128
+    timeout_seconds = 10
+    vpc_config = {
+      subnet_ids         = module.networking.private_subnet_ids
+      security_group_ids = [module.security.api_security_group_id]
+    }
+    environment = {
+      variables = {
+        CONFIG_SECRET_ARN = module.security.api_allowed_clients_secret_arn
+      }
+    }
+    logging_config = {
+      log_format            = "JSON"
+      application_log_level = "INFO"
+      system_log_level      = "INFO"
+      log_group             = local.log_group_names["api"]
+    }
+  }
+}
