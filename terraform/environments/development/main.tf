@@ -26,3 +26,9 @@ module "observability" {
   vpc_id             = module.networking.vpc_id
   flow_logs_role_arn = module.security.flow_logs_role_arn
 }
+
+module "storage" {
+  source             = "../../modules/storage"
+  environment        = local.environment
+  ca_certificate_pem = module.security.ca_certificate_pem
+}

@@ -30,7 +30,7 @@ locals {
   kms_deletion_window_days = 7
   # api_fqdn                 = "api.${local.private_zone_name}"
   client_subject               = "CN=${local.client_cert_settings.client_common_name},O=${local.organization}"
-  dns_firewall_allowed_domains = ["amazonaws.com", "*.amazonaws.com", local.private_zone_name, "*.${local.private_zone_name}"]
+  dns_firewall_allowed_domains = ["amazonaws.com.", "*.amazonaws.com.", "${local.private_zone_name}.", "*.${local.private_zone_name}."]
 }
 
 #pki settings

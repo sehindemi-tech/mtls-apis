@@ -5,7 +5,7 @@ resource "aws_route53_resolver_firewall_domain_list" "allowed" {
 
 resource "aws_route53_resolver_firewall_domain_list" "blocked" {
   name    = "${local.name_prefix}-dns-blocked"
-  domains = ["*"]
+  domains = ["*."]
 }
 
 resource "aws_route53_resolver_firewall_rule_group" "egress" {
