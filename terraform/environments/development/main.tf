@@ -1,11 +1,13 @@
 module "networking" {
   source            = "../../modules/networking"
+  name_prefix       = local.name_prefix
   vpc_settings      = var.vpc_settings
   private_zone_name = local.private_zone_name
 }
 
 module "security" {
   source                       = "../../modules/security"
+  name_prefix                  = local.name_prefix
   kms_deletion_window_days     = local.kms_deletion_window_days
   log_group_names              = local.log_group_names
   ca_cert_settings             = local.ca_cert_settings
@@ -20,6 +22,7 @@ module "security" {
 
 module "observability" {
   source             = "../../modules/observability"
+  name_prefix        = local.name_prefix
   log_group_names    = local.log_group_names
   log_retention_days = local.log_retention_days
   kms_key_arn        = module.security.kms_key_arn
@@ -27,8 +30,15 @@ module "observability" {
   flow_logs_role_arn = module.security.flow_logs_role_arn
 }
 
+# module "compute" {
+#   source         = "../../modules/compute"
+#   environment    = local.environment
+
+#   api_lambda_settings = local.api_lambda_settings
+# }
+
 module "storage" {
   source             = "../../modules/storage"
-  environment        = local.environment
+  name_prefix        = local.name_prefix
   ca_certificate_pem = module.security.ca_certificate_pem
 }

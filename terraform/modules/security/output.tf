@@ -12,3 +12,18 @@ output "ca_certificate_pem" {
   description = "The CA certificate in PEM format"
   value       = tls_self_signed_cert.ca.cert_pem
 }
+
+output "api_role_arn" {
+  description = "ARN of the IAM role for the API Lambda function"
+  value       = aws_iam_role.api.arn
+}
+
+output "api_security_group_id" {
+  description = "ID of the security group for the API Lambda function"
+  value       = aws_security_group.lambda_api.id
+}
+
+output "api_allowed_clients_secret_arn" {
+  description = "ARN of the API allowed clients configuration secret"
+  value       = aws_secretsmanager_secret.api_allowed_clients.arn
+}

@@ -29,9 +29,12 @@ data "aws_iam_policy_document" "kms" {
     }
 
     condition {
-      test     = "ArnEquals"
+      test     = "ArnLike"
       variable = "kms:EncryptionContext:aws:logs:arn"
-      values   = values(local.log_group_arns)
+      values = [
+        "arn:${data.aws_partition.current.partition}:logs:${local.region}:${local.account_id}:log-group:/${var.name_prefix}/*",
+        "arn:${data.aws_partition.current.partition}:logs:${local.region}:${local.account_id}:log-group:/aws/lambda/${var.name_prefix}-*",
+      ]
     }
   }
 
