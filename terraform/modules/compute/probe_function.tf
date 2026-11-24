@@ -1,7 +1,7 @@
 data "archive_file" "probe" {
   type             = "zip"
   source_dir       = var.probe_lambda_settings.probe_source_dir
-  output_path      = "${path.root}/.build/${var.probe_lambda_settings.probe_source_dir}.zip"
+  output_path      = "${path.root}/.build/${var.probe_lambda_settings.function_name}.zip"
   output_file_mode = "0644"
   excludes         = ["__pycache__", "*.pyc"]
 }
