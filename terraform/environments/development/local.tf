@@ -99,4 +99,31 @@ locals {
       log_group             = local.log_group_names["api"]
     }
   }
+
+  probe_lambda_settings = {
+    probe_source_dir = "${path.module}/../../../functions/probe"
+    function_name    = local.function_names["probe"]
+    probe_role_arn   = module.security.probe_role_arn
+    runtime          = "python3.13"
+    memory_size      = 128
+    timeout_seconds  = 10
+
+    vpc_config = {
+      subnet_ids              = module.networking.private_subnet_ids
+      probe_security_group_id = module.security.probe_security_group_id
+    }
+
+    environment = {
+      variables = {
+        API_HOST               = local.api_dns_name
+        CREDENTIALS_SECRET_ARN = module.security.client_credentials_secret_arn
+      }
+    }
+
+    logging_config = {
+      application_log_level = "INFO"
+      system_log_level      = "INFO"
+      log_group             = local.log_group_names["probe"]
+    }
+  }
 }

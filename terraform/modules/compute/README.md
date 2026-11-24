@@ -26,13 +26,16 @@ No modules.
 |------|------|
 | [aws_lambda_alias.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lambda_alias) | resource |
 | [aws_lambda_function.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lambda_function) | resource |
+| [aws_lambda_function.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lambda_function) | resource |
 | [archive_file.api](https://registry.terraform.io/providers/hashicorp/archive/2.8.1/docs/data-sources/file) | data source |
+| [archive_file.probe](https://registry.terraform.io/providers/hashicorp/archive/2.8.1/docs/data-sources/file) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_api_lambda_settings"></a> [api\_lambda\_settings](#input\_api\_lambda\_settings) | Settings for the API Lambda function | <pre>object({<br/>    function_name = string<br/>    source_dir    = string<br/>    api_role_arn  = string<br/>    runtime       = string<br/>    memory_size   = number<br/><br/>    timeout_seconds = number<br/>    vpc_config = object({<br/>      subnet_ids         = list(string)<br/>      security_group_ids = list(string)<br/>    })<br/>    environment = object({<br/>      variables = object({<br/>        CONFIG_SECRET_ARN = string<br/>      })<br/>    })<br/>    logging_config = object({<br/>      log_format            = string<br/>      application_log_level = string<br/>      system_log_level      = string<br/>      log_group             = string<br/>    })<br/>  })</pre> | n/a | yes |
+| <a name="input_probe_lambda_settings"></a> [probe\_lambda\_settings](#input\_probe\_lambda\_settings) | Settings for the probe Lambda function | <pre>object({<br/><br/>    function_name    = string<br/>    probe_source_dir = string<br/>    probe_role_arn   = string<br/><br/>    vpc_config = object({<br/>      subnet_ids              = list(string)<br/>      probe_security_group_id = string<br/>    })<br/><br/>    environment = object({<br/>      variables = object({<br/>        API_HOST               = string<br/>        CREDENTIALS_SECRET_ARN = string<br/>      })<br/>    })<br/><br/>    logging_config = object({<br/>      application_log_level = string<br/>      system_log_level      = string<br/>      log_group             = string<br/>    })<br/><br/>    runtime         = string<br/>    memory_size     = number<br/>    timeout_seconds = number<br/>  })</pre> | n/a | yes |
 
 ## Outputs
 

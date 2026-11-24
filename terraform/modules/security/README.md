@@ -43,8 +43,14 @@ No modules.
 | [aws_secretsmanager_secret.client_credentials](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret) | resource |
 | [aws_secretsmanager_secret_version.client_credentials](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret_version) | resource |
 | [aws_secretsmanager_secret_version.config](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/secretsmanager_secret_version) | resource |
+| [aws_security_group.alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/security_group) | resource |
 | [aws_security_group.lambda_api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/security_group) | resource |
+| [aws_security_group.lambda_probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/security_group) | resource |
 | [aws_vpc_security_group_egress_rule.lambda_api_egress_to_vpc_endpoints](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_egress_rule) | resource |
+| [aws_vpc_security_group_egress_rule.lambda_probe_to_alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_egress_rule) | resource |
+| [aws_vpc_security_group_egress_rule.lambda_probe_to_endpoints](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_egress_rule) | resource |
+| [aws_vpc_security_group_ingress_rule.alb_ingress_from_lambda_probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_ingress_rule) | resource |
+| [aws_vpc_security_group_ingress_rule.endpoints_from_lambda_probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [aws_vpc_security_group_ingress_rule.vpc_endpoints_ingress_from_lambda_api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/vpc_security_group_ingress_rule) | resource |
 | [tls_cert_request.client](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/cert_request) | resource |
 | [tls_cert_request.server](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/cert_request) | resource |
@@ -87,6 +93,9 @@ No modules.
 | <a name="output_api_role_arn"></a> [api\_role\_arn](#output\_api\_role\_arn) | ARN of the IAM role for the API Lambda function |
 | <a name="output_api_security_group_id"></a> [api\_security\_group\_id](#output\_api\_security\_group\_id) | ID of the security group for the API Lambda function |
 | <a name="output_ca_certificate_pem"></a> [ca\_certificate\_pem](#output\_ca\_certificate\_pem) | The CA certificate in PEM format |
+| <a name="output_client_credentials_secret_arn"></a> [client\_credentials\_secret\_arn](#output\_client\_credentials\_secret\_arn) | ARN of the client credentials secret |
 | <a name="output_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#output\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs |
 | <a name="output_kms_key_arn"></a> [kms\_key\_arn](#output\_kms\_key\_arn) | ARN of the KMS key |
+| <a name="output_probe_role_arn"></a> [probe\_role\_arn](#output\_probe\_role\_arn) | ARN of the IAM role for the probe Lambda function |
+| <a name="output_probe_security_group_id"></a> [probe\_security\_group\_id](#output\_probe\_security\_group\_id) | ID of the security group for the probe Lambda function |
 <!-- END_TF_DOCS -->

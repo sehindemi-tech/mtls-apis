@@ -33,7 +33,8 @@ module "observability" {
 module "compute" {
   source = "../../modules/compute"
   # name_prefix         = local.name_prefix
-  api_lambda_settings = local.api_lambda_settings
+  api_lambda_settings   = local.api_lambda_settings
+  probe_lambda_settings = local.probe_lambda_settings
 }
 
 module "storage" {

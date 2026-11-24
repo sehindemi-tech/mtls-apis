@@ -29,3 +29,35 @@ variable "api_lambda_settings" {
     })
   })
 }
+
+variable "probe_lambda_settings" {
+  description = "Settings for the probe Lambda function"
+  type = object({
+
+    function_name    = string
+    probe_source_dir = string
+    probe_role_arn   = string
+
+    vpc_config = object({
+      subnet_ids              = list(string)
+      probe_security_group_id = string
+    })
+
+    environment = object({
+      variables = object({
+        API_HOST               = string
+        CREDENTIALS_SECRET_ARN = string
+      })
+    })
+
+    logging_config = object({
+      application_log_level = string
+      system_log_level      = string
+      log_group             = string
+    })
+
+    runtime         = string
+    memory_size     = number
+    timeout_seconds = number
+  })
+}
