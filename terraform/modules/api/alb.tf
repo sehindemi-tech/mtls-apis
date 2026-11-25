@@ -16,11 +16,6 @@ resource "aws_lb_target_group" "api" {
   name                               = "${var.name_prefix}-alb-tg"
   target_type                        = "lambda"
   lambda_multi_value_headers_enabled = false
-  health_check {
-    enabled  = false
-    interval = 35
-    timeout  = 30
-  }
 }
 
 resource "aws_lambda_permission" "alb" {
