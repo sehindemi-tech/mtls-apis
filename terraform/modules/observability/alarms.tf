@@ -1,59 +1,21 @@
-resource "aws_sns_topic" "alarms" {
-  name              = "${var.name_prefix}-alarms"
-  kms_master_key_id = var.kms_key_arn
-}
+resource "aws_cloudwatch_metric_alarm" "lambda_errors" {
+  alarm_name        = "${var.name_prefix}-lambda-errors"
+  alarm_description = "API function raised unhandled errors."
 
-data "aws_iam_policy_document" "alarm_topic" {
-  statement {
-    sid       = "AllowCloudWatchAlarms"
-    effect    = "Allow"
-    actions   = ["sns:Publish"]
-    resources = [aws_sns_topic.alarms.arn]
-
-    principals {
-      type        = "Service"
-      identifiers = ["cloudwatch.amazonaws.com"]
-    }
-
-    condition {
-      test     = "StringEquals"
-      variable = "aws:SourceAccount"
-      values   = [local.account_id]
-    }
-
-    condition {
-      test     = "ArnLike"
-      variable = "aws:SourceArn"
-      values   = ["arn:${local.partition}:cloudwatch:${local.region}:${local.account_id}:alarm:*"]
-    }
+  namespace   = "AWS/Lambda"
+  metric_name = "Errors"
+  dimensions = {
+    FunctionName = var.function_name
   }
 
-  statement {
-    sid       = "DenyInsecureTransport"
-    effect    = "Deny"
-    actions   = ["sns:Publish"]
-    resources = [aws_sns_topic.alarms.arn]
+  statistic          = "Sum"
+  period             = 300
+  evaluation_periods = 1
 
-    principals {
-      type        = "*"
-      identifiers = ["*"]
-    }
+  threshold           = 1
+  treat_missing_data  = "notBreaching"
+  comparison_operator = "GreaterThanOrEqualToThreshold"
 
-    condition {
-      test     = "Bool"
-      variable = "aws:SecureTransport"
-      values   = ["false"]
-    }
-  }
-}
-
-resource "aws_sns_topic_policy" "alarms" {
-  arn    = aws_sns_topic.alarms.arn
-  policy = data.aws_iam_policy_document.alarm_topic.json
-}
-
-resource "aws_sns_topic_subscription" "email" {
-  topic_arn = aws_sns_topic.alarms.arn
-  protocol  = "email"
-  endpoint  = var.alarm_email
+  alarm_actions = [aws_sns_topic.alarms.arn]
+  ok_actions    = [aws_sns_topic.alarms.arn]
 }

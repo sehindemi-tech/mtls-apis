@@ -30,6 +30,7 @@ module "observability" {
   flow_logs_role_arn = module.security.flow_logs_role_arn
   alb_arn            = module.api.alb_arn
   alarm_email        = local.alarm_email
+  function_name      = module.compute.api_lambda_function_name
 }
 
 module "compute" {

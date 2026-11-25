@@ -43,4 +43,5 @@ No modules.
 |------|-------------|
 | <a name="output_api_lambda_function_alias_arn"></a> [api\_lambda\_function\_alias\_arn](#output\_api\_lambda\_function\_alias\_arn) | The alias ARN of the Probe Lambda function. |
 | <a name="output_api_lambda_function_alias_name"></a> [api\_lambda\_function\_alias\_name](#output\_api\_lambda\_function\_alias\_name) | The alias name of the API Lambda function. |
+| <a name="output_api_lambda_function_name"></a> [api\_lambda\_function\_name](#output\_api\_lambda\_function\_name) | The name of the API Lambda function. |
 <!-- END_TF_DOCS -->
