@@ -89,6 +89,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_acm_certificate_arn"></a> [acm\_certificate\_arn](#output\_acm\_certificate\_arn) | The ARN of the ACM certificate for the API ALB. |
 | <a name="output_api_alb_security_group_id"></a> [api\_alb\_security\_group\_id](#output\_api\_alb\_security\_group\_id) | ID of the security group for the API ALB |
 | <a name="output_api_allowed_clients_secret_arn"></a> [api\_allowed\_clients\_secret\_arn](#output\_api\_allowed\_clients\_secret\_arn) | ARN of the API allowed clients configuration secret |
 | <a name="output_api_role_arn"></a> [api\_role\_arn](#output\_api\_role\_arn) | ARN of the IAM role for the API Lambda function |

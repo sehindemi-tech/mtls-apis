@@ -170,5 +170,13 @@ locals {
   alb_lambda_permission = {
     function_name       = local.function_names["api"]
     function_alias_name = module.compute.api_lambda_function_alias_name
+    function_alias_arn  = module.compute.api_lambda_function_alias_arn
+  }
+}
+
+locals {
+  alb_listener_settings = {
+    alb_ssl_policy         = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
+    server_certificate_arn = module.security.acm_certificate_arn
   }
 }

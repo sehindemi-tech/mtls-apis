@@ -27,5 +27,14 @@ variable "alb_lambda_permission" {
   type = object({
     function_name       = string
     function_alias_name = string
+    function_alias_arn  = string
+  })
+}
+
+variable "alb_listener_settings" {
+  description = "The settings for the ALB listener."
+  type = object({
+    alb_ssl_policy         = string
+    server_certificate_arn = string
   })
 }

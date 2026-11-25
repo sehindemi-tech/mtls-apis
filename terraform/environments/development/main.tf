@@ -50,4 +50,5 @@ module "api" {
   truststore_settings   = local.truststore_settings
   alb_settings          = local.alb_settings
   alb_lambda_permission = local.alb_lambda_permission
+  alb_listener_settings = local.alb_listener_settings
 }

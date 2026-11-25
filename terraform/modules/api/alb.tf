@@ -30,7 +30,29 @@ resource "aws_lambda_permission" "alb" {
 
 resource "aws_lb_target_group_attachment" "api" {
   target_group_arn = aws_lb_target_group.api.arn
-  target_id        = var.alb_lambda_permission.function_alias_name
+  target_id        = var.alb_lambda_permission.function_alias_arn
 
   depends_on = [aws_lambda_permission.alb]
+}
+
+
+
+resource "aws_lb_listener" "https" {
+  load_balancer_arn = aws_lb.api.arn
+  port              = 443
+  protocol          = "HTTPS"
+  ssl_policy        = var.alb_listener_settings.alb_ssl_policy
+  certificate_arn   = var.alb_listener_settings.server_certificate_arn
+
+  mutual_authentication {
+    mode            = "verify"
+    trust_store_arn = aws_lb_trust_store.ca.arn
+  }
+
+  default_action {
+    type             = "forward"
+    target_group_arn = aws_lb_target_group.api.arn
+  }
+
+  depends_on = [aws_lb_target_group_attachment.api]
 }

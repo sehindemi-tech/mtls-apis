@@ -47,3 +47,8 @@ output "client_credentials_secret_arn" {
   description = "ARN of the client credentials secret"
   value       = aws_secretsmanager_secret.client_credentials.arn
 }
+
+output "acm_certificate_arn" {
+  description = "The ARN of the ACM certificate for the API ALB."
+  value       = aws_acm_certificate.server_cert.arn
+}
