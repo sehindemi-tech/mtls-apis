@@ -27,3 +27,10 @@ resource "aws_lambda_permission" "alb" {
   source_arn     = aws_lb_target_group.api.arn
   source_account = local.account_id
 }
+
+resource "aws_lb_target_group_attachment" "api" {
+  target_group_arn = aws_lb_target_group.api.arn
+  target_id        = var.alb_lambda_permission.function_alias_name
+
+  depends_on = [aws_lambda_permission.alb]
+}

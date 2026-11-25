@@ -25,6 +25,7 @@ No modules.
 | [aws_lambda_permission.alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lambda_permission) | resource |
 | [aws_lb.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb) | resource |
 | [aws_lb_target_group.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb_target_group) | resource |
+| [aws_lb_target_group_attachment.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb_target_group_attachment) | resource |
 | [aws_lb_trust_store.ca](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb_trust_store) | resource |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/caller_identity) | data source |
 
