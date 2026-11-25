@@ -156,3 +156,12 @@ locals {
     ca_certificates_bundle_s3_object_version = module.storage.ca_bundle_version_id
   }
 }
+
+## ALB settings for the API module
+locals {
+  alb_settings = {
+    alb_security_group_id      = module.security.api_alb_security_group_id
+    subnet_ids                 = module.networking.private_subnet_ids
+    enable_deletion_protection = false ## Will be true in prod
+  }
+}

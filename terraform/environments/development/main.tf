@@ -48,4 +48,5 @@ module "api" {
   source              = "../../modules/api"
   name_prefix         = local.name_prefix
   truststore_settings = local.truststore_settings
+  alb_settings        = local.alb_settings
 }

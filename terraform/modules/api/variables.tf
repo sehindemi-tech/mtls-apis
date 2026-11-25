@@ -12,3 +12,12 @@ variable "truststore_settings" {
     ca_certificates_bundle_s3_object_version = string
   })
 }
+
+variable "alb_settings" {
+  description = "The settings for the API ALB."
+  type = object({
+    alb_security_group_id      = string
+    subnet_ids                 = list(string)
+    enable_deletion_protection = bool
+  })
+}

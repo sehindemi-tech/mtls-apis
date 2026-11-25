@@ -28,6 +28,11 @@ output "api_security_group_id" {
   value       = aws_security_group.lambda_api.id
 }
 
+output "api_alb_security_group_id" {
+  description = "ID of the security group for the API ALB"
+  value       = aws_security_group.alb.id
+}
+
 output "api_allowed_clients_secret_arn" {
   description = "ARN of the API allowed clients configuration secret"
   value       = aws_secretsmanager_secret.api_allowed_clients.arn
