@@ -51,4 +51,5 @@ module "api" {
   alb_settings          = local.alb_settings
   alb_lambda_permission = local.alb_lambda_permission
   alb_listener_settings = local.alb_listener_settings
+  api_zone_settings     = local.api_zone_settings
 }

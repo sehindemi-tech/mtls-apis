@@ -35,8 +35,6 @@ resource "aws_lb_target_group_attachment" "api" {
   depends_on = [aws_lambda_permission.alb]
 }
 
-
-
 resource "aws_lb_listener" "https" {
   load_balancer_arn = aws_lb.api.arn
   port              = 443

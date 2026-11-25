@@ -38,3 +38,11 @@ variable "alb_listener_settings" {
     server_certificate_arn = string
   })
 }
+
+variable "api_zone_settings" {
+  description = "The settings for the API Route 53 zone."
+  type = object({
+    private_zone_id = string
+    api_fqdn        = string
+  })
+}

@@ -180,3 +180,10 @@ locals {
     server_certificate_arn = module.security.acm_certificate_arn
   }
 }
+
+locals {
+  api_zone_settings = {
+    private_zone_id = module.networking.private_zone_id
+    api_fqdn        = local.api_dns_name
+  }
+}
