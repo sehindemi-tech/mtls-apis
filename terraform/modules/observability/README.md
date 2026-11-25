@@ -29,6 +29,8 @@ No modules.
 | [aws_cloudwatch_log_resource_policy.vended_log_delivery](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_resource_policy) | resource |
 | [aws_cloudwatch_metric_alarm.alb_5xx](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_metric_alarm) | resource |
 | [aws_cloudwatch_metric_alarm.lambda_errors](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.server_certificate_expiry](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_metric_alarm) | resource |
+| [aws_cloudwatch_metric_alarm.tls_negotiation_errors](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_metric_alarm) | resource |
 | [aws_flow_log.vpc](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/flow_log) | resource |
 | [aws_route53_resolver_query_log_config.vpc_dns_log](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/route53_resolver_query_log_config) | resource |
 | [aws_route53_resolver_query_log_config_association.vpc_dns_logs](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/route53_resolver_query_log_config_association) | resource |
@@ -54,6 +56,9 @@ No modules.
 | <a name="input_log_group_names"></a> [log\_group\_names](#input\_log\_group\_names) | Log group names by role. | `map(string)` | n/a | yes |
 | <a name="input_log_retention_days"></a> [log\_retention\_days](#input\_log\_retention\_days) | Number of days to retain logs | `number` | n/a | yes |
 | <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | Prefix for every resource name in this module. | `string` | n/a | yes |
+| <a name="input_server_certificate_arn"></a> [server\_certificate\_arn](#input\_server\_certificate\_arn) | ARN of the server certificate to monitor for expiry. | `string` | n/a | yes |
+| <a name="input_server_certificate_expiry_alarm_days"></a> [server\_certificate\_expiry\_alarm\_days](#input\_server\_certificate\_expiry\_alarm\_days) | Number of days before expiry to trigger the server certificate alarm. | `number` | n/a | yes |
+| <a name="input_tls_error_alarm_threshold"></a> [tls\_error\_alarm\_threshold](#input\_tls\_error\_alarm\_threshold) | The threshold for TLS negotiation errors alarm. | `number` | n/a | yes |
 | <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | ID of the VPC | `string` | n/a | yes |
 
 ## Outputs

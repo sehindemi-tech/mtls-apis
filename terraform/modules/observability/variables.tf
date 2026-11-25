@@ -52,3 +52,18 @@ variable "alb_arn_suffix" {
   description = "The ARN suffix of the ALB."
   type        = string
 }
+
+variable "tls_error_alarm_threshold" {
+  description = "The threshold for TLS negotiation errors alarm."
+  type        = number
+}
+
+variable "server_certificate_arn" {
+  description = "ARN of the server certificate to monitor for expiry."
+  type        = string
+}
+
+variable "server_certificate_expiry_alarm_days" {
+  description = "Number of days before expiry to trigger the server certificate alarm."
+  type        = number
+}
