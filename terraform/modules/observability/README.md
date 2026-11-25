@@ -22,6 +22,9 @@ No modules.
 
 | Name | Type |
 |------|------|
+| [aws_cloudwatch_log_delivery.alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_delivery) | resource |
+| [aws_cloudwatch_log_delivery_destination.alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_delivery_destination) | resource |
+| [aws_cloudwatch_log_delivery_source.alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_delivery_source) | resource |
 | [aws_cloudwatch_log_group.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_resource_policy.vended_log_delivery](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_resource_policy) | resource |
 | [aws_flow_log.vpc](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/flow_log) | resource |
@@ -35,6 +38,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_alb_arn"></a> [alb\_arn](#input\_alb\_arn) | The ARN of the ALB. | `string` | n/a | yes |
 | <a name="input_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#input\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs | `string` | n/a | yes |
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | ARN of the KMS key to use for encrypting log groups | `string` | n/a | yes |
 | <a name="input_log_group_names"></a> [log\_group\_names](#input\_log\_group\_names) | Log group names by role. | `map(string)` | n/a | yes |

@@ -28,6 +28,7 @@ module "observability" {
   kms_key_arn        = module.security.kms_key_arn
   vpc_id             = module.networking.vpc_id
   flow_logs_role_arn = module.security.flow_logs_role_arn
+  alb_arn            = module.api.alb_arn
 }
 
 module "compute" {
