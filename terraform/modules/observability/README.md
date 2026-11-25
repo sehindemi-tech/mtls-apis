@@ -27,6 +27,7 @@ No modules.
 | [aws_cloudwatch_log_delivery_source.alb](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_delivery_source) | resource |
 | [aws_cloudwatch_log_group.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_group) | resource |
 | [aws_cloudwatch_log_resource_policy.vended_log_delivery](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_log_resource_policy) | resource |
+| [aws_cloudwatch_metric_alarm.alb_5xx](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_metric_alarm) | resource |
 | [aws_cloudwatch_metric_alarm.lambda_errors](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/cloudwatch_metric_alarm) | resource |
 | [aws_flow_log.vpc](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/flow_log) | resource |
 | [aws_route53_resolver_query_log_config.vpc_dns_log](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/route53_resolver_query_log_config) | resource |
@@ -44,7 +45,9 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_alarm_email"></a> [alarm\_email](#input\_alarm\_email) | The email address to receive alarm notifications. | `string` | n/a | yes |
+| <a name="input_alb_5xx_alarm_threshold"></a> [alb\_5xx\_alarm\_threshold](#input\_alb\_5xx\_alarm\_threshold) | Threshold for ALB 5xx alarms. | `number` | n/a | yes |
 | <a name="input_alb_arn"></a> [alb\_arn](#input\_alb\_arn) | The ARN of the ALB. | `string` | n/a | yes |
+| <a name="input_alb_arn_suffix"></a> [alb\_arn\_suffix](#input\_alb\_arn\_suffix) | The ARN suffix of the ALB. | `string` | n/a | yes |
 | <a name="input_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#input\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs | `string` | n/a | yes |
 | <a name="input_function_name"></a> [function\_name](#input\_function\_name) | Name of the Lambda function. | `string` | n/a | yes |
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | ARN of the KMS key to use for encrypting log groups | `string` | n/a | yes |

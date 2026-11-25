@@ -72,8 +72,9 @@ locals {
 
 #### Observability Module
 locals {
-  log_retention_days = 7
-  alarm_email        = "sehindemitech@gmail.com"
+  log_retention_days      = 7
+  alarm_email             = "sehindemitech@gmail.com"
+  alb_5xx_alarm_threshold = 5
 }
 
 

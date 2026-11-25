@@ -42,3 +42,13 @@ variable "function_name" {
   description = "Name of the Lambda function."
   type        = string
 }
+
+variable "alb_5xx_alarm_threshold" {
+  description = "Threshold for ALB 5xx alarms."
+  type        = number
+}
+
+variable "alb_arn_suffix" {
+  description = "The ARN suffix of the ALB."
+  type        = string
+}
