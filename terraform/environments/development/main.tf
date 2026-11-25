@@ -38,7 +38,14 @@ module "compute" {
 }
 
 module "storage" {
-  source             = "../../modules/storage"
-  name_prefix        = local.name_prefix
+  source = "../../modules/storage"
+  bucket = local.buckets
+  # name_prefix        = local.name_prefix
   ca_certificate_pem = module.security.ca_certificate_pem
+}
+
+module "api" {
+  source              = "../../modules/api"
+  name_prefix         = local.name_prefix
+  truststore_settings = local.truststore_settings
 }

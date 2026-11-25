@@ -8,12 +8,15 @@
 
 ## Providers
 
-No providers.
+| Name | Version |
+|------|---------|
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.36.0 |
 
 ## Modules
 
 | Name | Source | Version |
 |------|--------|---------|
+| <a name="module_api"></a> [api](#module\_api) | ../../modules/api | n/a |
 | <a name="module_compute"></a> [compute](#module\_compute) | ../../modules/compute | n/a |
 | <a name="module_networking"></a> [networking](#module\_networking) | ../../modules/networking | n/a |
 | <a name="module_observability"></a> [observability](#module\_observability) | ../../modules/observability | n/a |
@@ -22,7 +25,9 @@ No providers.
 
 ## Resources
 
-No resources.
+| Name | Type |
+|------|------|
+| [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/caller_identity) | data source |
 
 ## Inputs
 

@@ -21,7 +21,7 @@ data "aws_iam_policy_document" "bucket" {
 }
 
 resource "aws_s3_bucket" "this" {
-  for_each = local.buckets
+  for_each = var.bucket
 
   bucket        = each.value.name
   force_destroy = each.value.force_destroy
@@ -49,7 +49,7 @@ resource "aws_s3_bucket_ownership_controls" "this" {
 }
 
 resource "aws_s3_bucket_versioning" "this" {
-  for_each = { for key, bucket in local.buckets : key => bucket if bucket.versioned }
+  for_each = { for key, bucket in var.bucket : key => bucket if bucket.versioned }
 
   bucket = aws_s3_bucket.this[each.key].id
 
@@ -74,7 +74,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
 
 
 resource "aws_s3_bucket_lifecycle_configuration" "this" {
-  for_each = { for key, bucket in local.buckets : key => bucket if bucket.expiration_days != null }
+  for_each = { for key, bucket in var.bucket : key => bucket if bucket.expiration_days != null }
 
   bucket = aws_s3_bucket.this[each.key].id
 

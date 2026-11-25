@@ -6,6 +6,7 @@ locals {
   environment  = "dev"
   region       = "eu-west-2"
   name_prefix  = "${local.workload}-${local.environment}"
+  account_id   = data.aws_caller_identity.current.account_id
 }
 
 locals {
@@ -69,12 +70,28 @@ locals {
   )
 }
 
-#### Observability
+#### Observability Module
 locals {
   log_retention_days = 7
 }
 
-##Compute
+
+### Storage Module
+locals {
+  buckets = {
+    truststore = {
+      name                               = "${local.name_prefix}-truststore-${local.account_id}"
+      versioned                          = true
+      expiration_days                    = null
+      noncurrent_version_expiration_days = null
+      force_destroy                      = true ## Will be false in prod
+    }
+  }
+}
+
+
+
+##Compute Module
 locals {
   api_lambda_settings = {
     source_dir      = "${path.module}/../../../functions/api"
@@ -125,5 +142,17 @@ locals {
       system_log_level      = "INFO"
       log_group             = local.log_group_names["probe"]
     }
+  }
+}
+
+### API Module
+
+# Truststore settings for the API module
+locals {
+  truststore_settings = {
+    ca_certificate_pem                       = module.security.ca_certificate_pem
+    ca_certificates_bundle_s3_bucket         = module.storage.truststore_bucket
+    ca_certificates_bundle_s3_key            = module.storage.ca_bundle_key
+    ca_certificates_bundle_s3_object_version = module.storage.ca_bundle_version_id
   }
 }

@@ -30,15 +30,14 @@ No modules.
 | [aws_s3_bucket_server_side_encryption_configuration.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/s3_bucket_server_side_encryption_configuration) | resource |
 | [aws_s3_bucket_versioning.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/s3_bucket_versioning) | resource |
 | [aws_s3_object.ca](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/s3_object) | resource |
-| [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/caller_identity) | data source |
 | [aws_iam_policy_document.bucket](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_bucket"></a> [bucket](#input\_bucket) | The S3 bucket configurations. | <pre>map(object({<br/>    name                               = string<br/>    versioned                          = bool<br/>    expiration_days                    = number<br/>    noncurrent_version_expiration_days = number<br/>    force_destroy                      = bool<br/>  }))</pre> | n/a | yes |
 | <a name="input_ca_certificate_pem"></a> [ca\_certificate\_pem](#input\_ca\_certificate\_pem) | The CA certificate in PEM format | `string` | n/a | yes |
-| <a name="input_name_prefix"></a> [name\_prefix](#input\_name\_prefix) | Prefix for every resource name in this module. | `string` | n/a | yes |
 
 ## Outputs
 
