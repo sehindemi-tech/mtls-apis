@@ -21,3 +21,11 @@ variable "alb_settings" {
     enable_deletion_protection = bool
   })
 }
+
+variable "alb_lambda_permission" {
+  description = "The settings for the ALB Lambda permission."
+  type = object({
+    function_name       = string
+    function_alias_name = string
+  })
+}

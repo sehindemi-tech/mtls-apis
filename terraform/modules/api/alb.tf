@@ -17,6 +17,18 @@ resource "aws_lb_target_group" "api" {
   target_type                        = "lambda"
   lambda_multi_value_headers_enabled = false
   health_check {
-    enabled = false
+    enabled  = false
+    interval = 35
+    timeout  = 30
   }
+}
+
+resource "aws_lambda_permission" "alb" {
+  statement_id   = "AllowInvokeFromAlbTargetGroup"
+  action         = "lambda:InvokeFunction"
+  function_name  = var.alb_lambda_permission.function_name
+  qualifier      = var.alb_lambda_permission.function_alias_name
+  principal      = "elasticloadbalancing.amazonaws.com"
+  source_arn     = aws_lb_target_group.api.arn
+  source_account = local.account_id
 }

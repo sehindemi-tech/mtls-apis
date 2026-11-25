@@ -5,5 +5,5 @@ locals {
   # region      = data.aws_region.current.name
   # partition   = data.aws_partition.current.partition
   # name_prefix = "${local.workload}-${local.environment}"
-  # account_id  = data.aws_caller_identity.current.account_id
+  account_id = data.aws_caller_identity.current.account_id
 }

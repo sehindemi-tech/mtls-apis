@@ -45,8 +45,9 @@ module "storage" {
 }
 
 module "api" {
-  source              = "../../modules/api"
-  name_prefix         = local.name_prefix
-  truststore_settings = local.truststore_settings
-  alb_settings        = local.alb_settings
+  source                = "../../modules/api"
+  name_prefix           = local.name_prefix
+  truststore_settings   = local.truststore_settings
+  alb_settings          = local.alb_settings
+  alb_lambda_permission = local.alb_lambda_permission
 }

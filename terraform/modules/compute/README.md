@@ -39,5 +39,7 @@ No modules.
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| <a name="output_api_lambda_function_alias_name"></a> [api\_lambda\_function\_alias\_name](#output\_api\_lambda\_function\_alias\_name) | The alias name of the API Lambda function. |
 <!-- END_TF_DOCS -->

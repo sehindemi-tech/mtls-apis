@@ -145,7 +145,7 @@ locals {
   }
 }
 
-### API Module
+### API/ ALB Module
 
 # Truststore settings for the API module
 locals {
@@ -163,5 +163,12 @@ locals {
     alb_security_group_id      = module.security.api_alb_security_group_id
     subnet_ids                 = module.networking.private_subnet_ids
     enable_deletion_protection = false ## Will be true in prod
+  }
+}
+
+locals {
+  alb_lambda_permission = {
+    function_name       = local.function_names["api"]
+    function_alias_name = module.compute.api_lambda_function_alias_name
   }
 }
