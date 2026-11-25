@@ -23,6 +23,7 @@ No modules.
 | Name | Type |
 |------|------|
 | [aws_lb.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb) | resource |
+| [aws_lb_target_group.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb_target_group) | resource |
 | [aws_lb_trust_store.ca](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/lb_trust_store) | resource |
 
 ## Inputs
