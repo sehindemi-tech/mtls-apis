@@ -1,6 +1,6 @@
 locals {
   # org         = "sehindemi-tech"
-  organization = "Sehindemi Tech"
+  organization = "sehindemi-tech"
   workload     = "mtls-private-api"
   project      = "mtls-private-api"
   environment  = "dev"
@@ -73,6 +73,7 @@ locals {
 #### Observability Module
 locals {
   log_retention_days = 7
+  alarm_email        = "sehindemitech@gmail.com"
 }
 
 

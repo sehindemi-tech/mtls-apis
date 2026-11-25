@@ -30,7 +30,11 @@ No modules.
 | [aws_flow_log.vpc](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/flow_log) | resource |
 | [aws_route53_resolver_query_log_config.vpc_dns_log](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/route53_resolver_query_log_config) | resource |
 | [aws_route53_resolver_query_log_config_association.vpc_dns_logs](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/route53_resolver_query_log_config_association) | resource |
+| [aws_sns_topic.alarms](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/sns_topic) | resource |
+| [aws_sns_topic_policy.alarms](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/sns_topic_policy) | resource |
+| [aws_sns_topic_subscription.email](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/sns_topic_subscription) | resource |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/caller_identity) | data source |
+| [aws_iam_policy_document.alarm_topic](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.log_delivery](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_partition.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/partition) | data source |
 
@@ -38,6 +42,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_alarm_email"></a> [alarm\_email](#input\_alarm\_email) | The email address to receive alarm notifications. | `string` | n/a | yes |
 | <a name="input_alb_arn"></a> [alb\_arn](#input\_alb\_arn) | The ARN of the ALB. | `string` | n/a | yes |
 | <a name="input_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#input\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs | `string` | n/a | yes |
 | <a name="input_kms_key_arn"></a> [kms\_key\_arn](#input\_kms\_key\_arn) | ARN of the KMS key to use for encrypting log groups | `string` | n/a | yes |
