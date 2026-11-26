@@ -1,7 +1,7 @@
-variable "name_prefix" {
-  description = "Prefix for every resource name in this module."
-  type        = string
-}
+# variable "name_prefix" {
+#   description = "Prefix for every resource name in this module."
+#   type        = string
+# }
 variable "api_lambda_settings" {
   description = "Settings for the API Lambda function"
   type = object({
@@ -86,11 +86,16 @@ variable "code_deploy_pre_traffic_setting" {
 variable "codedeploy_deployment_group_settings" {
   description = "The name of the CodeDeploy deployment group for the API"
   type = object({
-
+    deployment_group_name  = string
     service_role_arn       = string
     deployment_config_name = string
     alarm_configuration = object({
       rollback_alarm_name = list(string)
     })
   })
+}
+
+variable "code_deploy_app_name" {
+  description = "The name of the CodeDeploy application."
+  type        = string
 }

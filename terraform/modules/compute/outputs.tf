@@ -18,7 +18,12 @@ output "api_lambda_function_arn" {
   value       = aws_lambda_function.api.arn
 }
 
-output "deployment_group_arn" {
-  description = "The ARN of the CodeDeploy deployment group."
-  value       = aws_codedeploy_deployment_group.api.arn
+output "codedeploy_app_name" {
+  description = "The name of the CodeDeploy application."
+  value       = aws_codedeploy_app.api.name
+}
+
+output "deployment_group_name" {
+  description = "The name of the CodeDeploy deployment group."
+  value       = aws_codedeploy_deployment_group.api.deployment_group_name
 }

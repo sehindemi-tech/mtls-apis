@@ -1,7 +1,9 @@
 resource "aws_codedeploy_app" "api" {
-  name             = "${var.name_prefix}-codedeploy"
+  name             = var.code_deploy_app_name
   compute_platform = "Lambda"
 }
+
+
 
 data "archive_file" "pre_traffic" {
   type             = "zip"
@@ -42,7 +44,7 @@ resource "aws_lambda_function" "pre_traffic" {
 
 resource "aws_codedeploy_deployment_group" "api" {
   app_name              = aws_codedeploy_app.api.name
-  deployment_group_name = "${var.name_prefix}-deployment-group"
+  deployment_group_name = var.codedeploy_deployment_group_settings.deployment_group_name
 
   service_role_arn       = var.codedeploy_deployment_group_settings.service_role_arn
   deployment_config_name = var.codedeploy_deployment_group_settings.deployment_config_name

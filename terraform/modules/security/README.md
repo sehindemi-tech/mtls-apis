@@ -83,6 +83,7 @@ No modules.
 | <a name="input_api_function_arn"></a> [api\_function\_arn](#input\_api\_function\_arn) | ARN of the API Lambda function | `string` | n/a | yes |
 | <a name="input_ca_cert_settings"></a> [ca\_cert\_settings](#input\_ca\_cert\_settings) | n/a | <pre>object({<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>  })</pre> | n/a | yes |
 | <a name="input_client_cert_settings"></a> [client\_cert\_settings](#input\_client\_cert\_settings) | n/a | <pre>object({<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>    client_common_name  = string<br/>  })</pre> | n/a | yes |
+| <a name="input_deployment_group_arn"></a> [deployment\_group\_arn](#input\_deployment\_group\_arn) | ARN of the CodeDeploy deployment group | `string` | n/a | yes |
 | <a name="input_dns_firewall_allowed_domains"></a> [dns\_firewall\_allowed\_domains](#input\_dns\_firewall\_allowed\_domains) | List of allowed DNS domains for the firewall | `list(string)` | n/a | yes |
 | <a name="input_endpoint_security_group_id"></a> [endpoint\_security\_group\_id](#input\_endpoint\_security\_group\_id) | The ID of the endpoint security group | `string` | n/a | yes |
 | <a name="input_function_names"></a> [function\_names](#input\_function\_names) | Mapping of function names | `map(string)` | n/a | yes |

@@ -268,11 +268,11 @@ data "aws_iam_policy_document" "codedeploy_assume" {
       values   = [local.account_id]
     }
 
-    # condition {
-    #   test     = "ArnLike"
-    #   variable = "aws:SourceArn"
-    #   values   = [var.deployment_group_arn]
-    # }
+    condition {
+      test     = "ArnLike"
+      variable = "aws:SourceArn"
+      values   = [var.deployment_group_arn]
+    }
   }
 }
 

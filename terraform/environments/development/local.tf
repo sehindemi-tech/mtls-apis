@@ -5,6 +5,7 @@ locals {
   project      = "mtls-private-api"
   environment  = "dev"
   region       = "eu-west-2"
+  partition    = "aws"
   name_prefix  = "${local.workload}-${local.environment}"
   account_id   = data.aws_caller_identity.current.account_id
 }
@@ -169,7 +170,15 @@ locals {
 }
 
 locals {
+  code_deploy_app_name  = "${local.name_prefix}-codedeploy"
+  deployment_group_name = "${local.name_prefix}-deployment-group"
+
+  deployment_group_arn = "arn:${local.partition}:codedeploy:${local.region}:${local.account_id}:deploymentgroup:${local.code_deploy_app_name}/${local.deployment_group_name}"
+}
+
+locals {
   codedeploy_deployment_group_settings = {
+    deployment_group_name  = local.deployment_group_name
     service_role_arn       = module.security.codedeploy_service_role_arn
     deployment_config_name = "CodeDeployDefault.LambdaCanary10Percent5Minutes"
     alarm_configuration = {
@@ -177,7 +186,6 @@ locals {
     }
   }
 }
-
 
 ### API/ ALB Module
 

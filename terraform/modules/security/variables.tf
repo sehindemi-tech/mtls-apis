@@ -64,7 +64,7 @@ variable "api_function_arn" {
   type        = string
 }
 
-# variable "deployment_group_arn" {
-#   description = "ARN of the CodeDeploy deployment group"
-#   type        = string
-# }
+variable "deployment_group_arn" {
+  description = "ARN of the CodeDeploy deployment group"
+  type        = string
+}
