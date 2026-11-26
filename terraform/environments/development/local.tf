@@ -148,9 +148,7 @@ locals {
       log_group             = local.log_group_names["probe"]
     }
   }
-}
 
-locals {
   code_deploy_pre_traffic_setting = {
     pre_traffic_source_dir = "${path.module}/../../../functions/pre_traffic"
     function_name          = local.function_names["pre_traffic"]
@@ -169,6 +167,17 @@ locals {
     }
   }
 }
+
+locals {
+  codedeploy_deployment_group_settings = {
+    service_role_arn       = module.security.codedeploy_service_role_arn
+    deployment_config_name = "CodeDeployDefault.LambdaCanary10Percent5Minutes"
+    alarm_configuration = {
+      rollback_alarm_name = module.observability.rollback_alarm_names
+    }
+  }
+}
+
 
 ### API/ ALB Module
 

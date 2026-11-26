@@ -103,6 +103,7 @@ No modules.
 | <a name="output_api_security_group_id"></a> [api\_security\_group\_id](#output\_api\_security\_group\_id) | ID of the security group for the API Lambda function |
 | <a name="output_ca_certificate_pem"></a> [ca\_certificate\_pem](#output\_ca\_certificate\_pem) | The CA certificate in PEM format |
 | <a name="output_client_credentials_secret_arn"></a> [client\_credentials\_secret\_arn](#output\_client\_credentials\_secret\_arn) | ARN of the client credentials secret |
+| <a name="output_codedeploy_service_role_arn"></a> [codedeploy\_service\_role\_arn](#output\_codedeploy\_service\_role\_arn) | ARN of the IAM role for CodeDeploy |
 | <a name="output_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#output\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs |
 | <a name="output_kms_key_arn"></a> [kms\_key\_arn](#output\_kms\_key\_arn) | ARN of the KMS key |
 | <a name="output_pre_traffic_role_arn"></a> [pre\_traffic\_role\_arn](#output\_pre\_traffic\_role\_arn) | ARN of the IAM role for the pre-traffic Lambda hook |

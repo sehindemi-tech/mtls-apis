@@ -17,3 +17,8 @@ output "api_lambda_function_arn" {
   description = "The ARN of the API Lambda function."
   value       = aws_lambda_function.api.arn
 }
+
+output "deployment_group_arn" {
+  description = "The ARN of the CodeDeploy deployment group."
+  value       = aws_codedeploy_deployment_group.api.arn
+}

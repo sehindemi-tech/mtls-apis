@@ -57,3 +57,8 @@ output "pre_traffic_role_arn" {
   description = "ARN of the IAM role for the pre-traffic Lambda hook"
   value       = aws_iam_role.pre_traffic.arn
 }
+
+output "codedeploy_service_role_arn" {
+  description = "ARN of the IAM role for CodeDeploy"
+  value       = aws_iam_role.codedeploy.arn
+}

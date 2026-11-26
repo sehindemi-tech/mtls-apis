@@ -19,7 +19,7 @@ module "security" {
   endpoint_security_group_id   = module.networking.endpoint_security_group_id
   dns_firewall_allowed_domains = local.dns_firewall_allowed_domains
   api_function_arn             = module.compute.api_lambda_function_arn
-  # deployment_group_arn         = local.deployment_group_arn
+  # deployment_group_arn         = module.compute.deployment_group_arn
 }
 
 module "observability" {
@@ -41,11 +41,12 @@ module "observability" {
 }
 
 module "compute" {
-  source                          = "../../modules/compute"
-  name_prefix                     = local.name_prefix
-  api_lambda_settings             = local.api_lambda_settings
-  probe_lambda_settings           = local.probe_lambda_settings
-  code_deploy_pre_traffic_setting = local.code_deploy_pre_traffic_setting
+  source                               = "../../modules/compute"
+  name_prefix                          = local.name_prefix
+  api_lambda_settings                  = local.api_lambda_settings
+  probe_lambda_settings                = local.probe_lambda_settings
+  code_deploy_pre_traffic_setting      = local.code_deploy_pre_traffic_setting
+  codedeploy_deployment_group_settings = local.codedeploy_deployment_group_settings
 }
 
 module "storage" {

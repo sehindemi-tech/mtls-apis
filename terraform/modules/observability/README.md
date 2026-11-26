@@ -63,5 +63,7 @@ No modules.
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| <a name="output_rollback_alarm_names"></a> [rollback\_alarm\_names](#output\_rollback\_alarm\_names) | Alarms the CodeDeploy deployment group watches. |
 <!-- END_TF_DOCS -->

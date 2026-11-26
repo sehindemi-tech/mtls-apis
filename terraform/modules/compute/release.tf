@@ -39,3 +39,27 @@ resource "aws_lambda_function" "pre_traffic" {
     log_group             = var.code_deploy_pre_traffic_setting.logging_config.log_group
   }
 }
+
+resource "aws_codedeploy_deployment_group" "api" {
+  app_name              = aws_codedeploy_app.api.name
+  deployment_group_name = "${var.name_prefix}-deployment-group"
+
+  service_role_arn       = var.codedeploy_deployment_group_settings.service_role_arn
+  deployment_config_name = var.codedeploy_deployment_group_settings.deployment_config_name
+
+  deployment_style {
+    deployment_type   = "BLUE_GREEN"
+    deployment_option = "WITH_TRAFFIC_CONTROL"
+  }
+
+  auto_rollback_configuration {
+    enabled = true
+    events  = ["DEPLOYMENT_FAILURE", "DEPLOYMENT_STOP_ON_ALARM", "DEPLOYMENT_STOP_ON_REQUEST"]
+  }
+
+  alarm_configuration {
+    enabled                   = true
+    alarms                    = var.codedeploy_deployment_group_settings.alarm_configuration.rollback_alarm_name
+    ignore_poll_alarm_failure = false
+  }
+}

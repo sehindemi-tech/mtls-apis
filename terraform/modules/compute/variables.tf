@@ -62,7 +62,6 @@ variable "probe_lambda_settings" {
   })
 }
 
-
 variable "code_deploy_pre_traffic_setting" {
   description = "Settings for the CodeDeploy pre-traffic Lambda hook"
   type = object({
@@ -80,6 +79,18 @@ variable "code_deploy_pre_traffic_setting" {
       application_log_level = string
       system_log_level      = string
       log_group             = string
+    })
+  })
+}
+
+variable "codedeploy_deployment_group_settings" {
+  description = "The name of the CodeDeploy deployment group for the API"
+  type = object({
+
+    service_role_arn       = string
+    deployment_config_name = string
+    alarm_configuration = object({
+      rollback_alarm_name = list(string)
     })
   })
 }
