@@ -26,11 +26,15 @@ No modules.
 |------|------|
 | [aws_acm_certificate.server_cert](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/acm_certificate) | resource |
 | [aws_iam_role.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
+| [aws_iam_role.codedeploy](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
 | [aws_iam_role.flow_logs](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
+| [aws_iam_role.pre_traffic](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
 | [aws_iam_role.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role) | resource |
 | [aws_iam_role_policy.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy) | resource |
 | [aws_iam_role_policy.flow_logs](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy) | resource |
+| [aws_iam_role_policy.pre_traffic](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy) | resource |
 | [aws_iam_role_policy.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy) | resource |
+| [aws_iam_role_policy_attachment.codedeploy](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/iam_role_policy_attachment) | resource |
 | [aws_kms_alias.main](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/kms_alias) | resource |
 | [aws_kms_key.this](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/kms_key) | resource |
 | [aws_route53_resolver_firewall_domain_list.allowed](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/resources/route53_resolver_firewall_domain_list) | resource |
@@ -62,10 +66,12 @@ No modules.
 | [tls_self_signed_cert.ca](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/self_signed_cert) | resource |
 | [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/caller_identity) | data source |
 | [aws_iam_policy_document.api](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.codedeploy_assume](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.flow_logs](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.flow_logs_assume_role](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.kms](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.lambda_assume](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
+| [aws_iam_policy_document.pre_traffic](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_iam_policy_document.probe](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/iam_policy_document) | data source |
 | [aws_partition.current](https://registry.terraform.io/providers/hashicorp/aws/6.36.0/docs/data-sources/partition) | data source |
 
@@ -74,6 +80,7 @@ No modules.
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_allowed_client_subjects"></a> [allowed\_client\_subjects](#input\_allowed\_client\_subjects) | Client certificate subjects the API function accepts. | `list(string)` | n/a | yes |
+| <a name="input_api_function_arn"></a> [api\_function\_arn](#input\_api\_function\_arn) | ARN of the API Lambda function | `string` | n/a | yes |
 | <a name="input_ca_cert_settings"></a> [ca\_cert\_settings](#input\_ca\_cert\_settings) | n/a | <pre>object({<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>  })</pre> | n/a | yes |
 | <a name="input_client_cert_settings"></a> [client\_cert\_settings](#input\_client\_cert\_settings) | n/a | <pre>object({<br/>    validity_hours      = number<br/>    early_renewal_hours = number<br/>    client_common_name  = string<br/>  })</pre> | n/a | yes |
 | <a name="input_dns_firewall_allowed_domains"></a> [dns\_firewall\_allowed\_domains](#input\_dns\_firewall\_allowed\_domains) | List of allowed DNS domains for the firewall | `list(string)` | n/a | yes |
@@ -98,6 +105,7 @@ No modules.
 | <a name="output_client_credentials_secret_arn"></a> [client\_credentials\_secret\_arn](#output\_client\_credentials\_secret\_arn) | ARN of the client credentials secret |
 | <a name="output_flow_logs_role_arn"></a> [flow\_logs\_role\_arn](#output\_flow\_logs\_role\_arn) | ARN of the IAM role for VPC flow logs |
 | <a name="output_kms_key_arn"></a> [kms\_key\_arn](#output\_kms\_key\_arn) | ARN of the KMS key |
+| <a name="output_pre_traffic_role_arn"></a> [pre\_traffic\_role\_arn](#output\_pre\_traffic\_role\_arn) | ARN of the IAM role for the pre-traffic Lambda hook |
 | <a name="output_probe_role_arn"></a> [probe\_role\_arn](#output\_probe\_role\_arn) | ARN of the IAM role for the probe Lambda function |
 | <a name="output_probe_security_group_id"></a> [probe\_security\_group\_id](#output\_probe\_security\_group\_id) | ID of the security group for the probe Lambda function |
 <!-- END_TF_DOCS -->

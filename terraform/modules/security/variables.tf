@@ -58,3 +58,13 @@ variable "name_prefix" {
   description = "The name prefix for resources"
   type        = string
 }
+
+variable "api_function_arn" {
+  description = "ARN of the API Lambda function"
+  type        = string
+}
+
+# variable "deployment_group_arn" {
+#   description = "ARN of the CodeDeploy deployment group"
+#   type        = string
+# }

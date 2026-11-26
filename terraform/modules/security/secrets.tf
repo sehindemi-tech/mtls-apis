@@ -13,6 +13,8 @@ resource "aws_secretsmanager_secret_version" "config" {
   })
 }
 
+
+
 variable "allowed_client_subjects" {
   description = "Client certificate subjects the API function accepts."
   type        = list(string)

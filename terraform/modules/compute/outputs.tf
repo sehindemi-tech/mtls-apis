@@ -12,3 +12,8 @@ output "api_lambda_function_name" {
   description = "The name of the API Lambda function."
   value       = aws_lambda_function.api.function_name
 }
+
+output "api_lambda_function_arn" {
+  description = "The ARN of the API Lambda function."
+  value       = aws_lambda_function.api.arn
+}

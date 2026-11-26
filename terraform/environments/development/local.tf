@@ -56,8 +56,9 @@ locals {
 
 locals {
   function_names = {
-    api   = "${local.name_prefix}-api"
-    probe = "${local.name_prefix}-probe"
+    api         = "${local.name_prefix}-api"
+    probe       = "${local.name_prefix}-probe"
+    pre_traffic = "CodeDeployHook_${local.name_prefix}-pre-traffic"
   }
   log_group_names = merge(
     { for role, name in local.function_names : role => "/aws/lambda/${name}" },
@@ -145,6 +146,26 @@ locals {
       application_log_level = "INFO"
       system_log_level      = "INFO"
       log_group             = local.log_group_names["probe"]
+    }
+  }
+}
+
+locals {
+  code_deploy_pre_traffic_setting = {
+    pre_traffic_source_dir = "${path.module}/../../../functions/pre_traffic"
+    function_name          = local.function_names["pre_traffic"]
+    pre_traffic_role_arn   = module.security.pre_traffic_role_arn
+
+    environment = {
+      variables = {
+        smoke_test_subject = "CN=${local.client_cert_settings.client_common_name},O=${local.organization}"
+      }
+    }
+
+    logging_config = {
+      application_log_level = "INFO"
+      system_log_level      = "INFO"
+      log_group             = local.log_group_names["pre_traffic"]
     }
   }
 }

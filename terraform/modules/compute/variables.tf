@@ -1,7 +1,7 @@
-# variable "name_prefix" {
-#   description = "Prefix for every resource name in this module."
-#   type        = string
-# }
+variable "name_prefix" {
+  description = "Prefix for every resource name in this module."
+  type        = string
+}
 variable "api_lambda_settings" {
   description = "Settings for the API Lambda function"
   type = object({
@@ -59,5 +59,27 @@ variable "probe_lambda_settings" {
     runtime         = string
     memory_size     = number
     timeout_seconds = number
+  })
+}
+
+
+variable "code_deploy_pre_traffic_setting" {
+  description = "Settings for the CodeDeploy pre-traffic Lambda hook"
+  type = object({
+    pre_traffic_source_dir = string
+    function_name          = string
+    pre_traffic_role_arn   = string
+
+    environment = object({
+      variables = object({
+        smoke_test_subject = string
+      })
+    })
+
+    logging_config = object({
+      application_log_level = string
+      system_log_level      = string
+      log_group             = string
+    })
   })
 }

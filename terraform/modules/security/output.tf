@@ -52,3 +52,8 @@ output "acm_certificate_arn" {
   description = "The ARN of the ACM certificate for the API ALB."
   value       = aws_acm_certificate.server_cert.arn
 }
+
+output "pre_traffic_role_arn" {
+  description = "ARN of the IAM role for the pre-traffic Lambda hook"
+  value       = aws_iam_role.pre_traffic.arn
+}
