@@ -1,0 +1,103 @@
+name: rollback
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to roll back
+        required: true
+        type: choice
+        options: [development]
+      version:
+        description: Lambda version number to return to
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.16.0"
+  AWS_REGION: "eu-west-2"
+
+jobs:
+  rollback:
+    name: Roll back (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: ${{ inputs.environment }}
+
+    concurrency:
+      group: release-${{ inputs.environment }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: terraform/environments/${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        with:
+          role-to-assume: ${{ secrets.AWS_APPLY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: gha-rollback-${{ github.run_id }}
+
+      - name: Terraform init
+        run: terraform init -input=false
+
+      - name: Roll back through CodeDeploy
+        env:
+          TARGET: ${{ inputs.version }}
+        run: |
+          app=$(terraform output -raw codedeploy_app_name)
+          group=$(terraform output -raw deployment_group_name)
+          function=$(terraform output -raw api_lambda_function_name)
+          hook=$(terraform output -raw pre_traffic_function_name)
+          current=$(aws lambda get-alias --function-name "$function" --name live --query FunctionVersion --output text)
+
+          if [ "$current" = "$TARGET" ]; then
+            echo "live already serves version $TARGET"
+            exit 0
+          fi
+
+          cat > appspec.yaml <<EOF
+          version: 0.0
+          Resources:
+            - api:
+                Type: AWS::Lambda::Function
+                Properties:
+                  Name: $function
+                  Alias: live
+                  CurrentVersion: "$current"
+                  TargetVersion: "$TARGET"
+          Hooks:
+            - BeforeAllowTraffic: $hook
+          EOF
+
+          id=$(aws deploy create-deployment \
+            --application-name "$app" --deployment-group-name "$group" \
+            --deployment-config-name CodeDeployDefault.LambdaAllAtOnce \
+            --revision "$(jq -n --rawfile c appspec.yaml '{revisionType: "AppSpecContent", appSpecContent: {content: $c}}')" \
+            --query deploymentId --output text)
+          echo "Deployment $id: version $current to $TARGET"
+
+          aws deploy wait deployment-successful --deployment-id "$id" || {
+            aws deploy get-deployment --deployment-id "$id" --query deploymentInfo.errorInformation
+            exit 1
+          }
+
+      - name: End-to-end probe
+        run: |
+          probe=$(terraform output -raw probe_function_name)
+          aws lambda invoke --function-name "$probe" --cli-binary-format raw-in-base64-out \
+            --payload '{}' probe.json > /dev/null
+          jq -e .passed probe.json > /dev/null || { jq '.cases[] | select(.passed | not)' probe.json; exit 1; }

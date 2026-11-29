@@ -54,4 +54,7 @@ No modules.
 | <a name="output_api_lambda_function_name"></a> [api\_lambda\_function\_name](#output\_api\_lambda\_function\_name) | The name of the API Lambda function. |
 | <a name="output_codedeploy_app_name"></a> [codedeploy\_app\_name](#output\_codedeploy\_app\_name) | The name of the CodeDeploy application. |
 | <a name="output_deployment_group_name"></a> [deployment\_group\_name](#output\_deployment\_group\_name) | The name of the CodeDeploy deployment group. |
+| <a name="output_function_version"></a> [function\_version](#output\_function\_version) | The version of the API Lambda function. |
+| <a name="output_pre_traffic_function_name"></a> [pre\_traffic\_function\_name](#output\_pre\_traffic\_function\_name) | The name of the pre-traffic Lambda function. |
+| <a name="output_probe_function_name"></a> [probe\_function\_name](#output\_probe\_function\_name) | The name of the probe Lambda function. |
 <!-- END_TF_DOCS -->

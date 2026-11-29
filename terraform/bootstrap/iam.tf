@@ -122,7 +122,7 @@ data "aws_iam_policy_document" "plan_reads" {
     sid       = "RefreshSecretVersions"
     effect    = "Allow"
     actions   = ["secretsmanager:GetSecretValue"]
-    resources = ["arn:${local.partition}:secretsmanager:${local.region}:${var.account_id}:secret:${local.project}/*"]
+    resources = ["arn:${local.partition}:secretsmanager:${local.region}:${var.account_id}:secret:${local.project}-*"]
   }
 
   statement {
