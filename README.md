@@ -21,30 +21,6 @@ Releases go out as CodeDeploy canaries and roll back on alarm. Everything is bui
 ![alt text](<images/mTLS Private API Architecture.jpg>)
 
 
-```mermaid
-flowchart LR
-  subgraph vpc["VPC 10.0.0.0/16: private subnets in eu-west-2a and eu-west-2b, no internet or NAT gateway"]
-    probe["Probe Lambda<br/>holds the client certificate"]
-    zone["Route 53 private zone<br/>api.dev.sehindemi-tech.internal"]
-    alb["Internal ALB :443<br/>TLS 1.2 and 1.3, mTLS verify"]
-    api["API Lambda<br/>alias live"]
-    vpce["Secrets Manager<br/>interface endpoint"]
-    probe -- "DNS" --> zone
-    probe -- "HTTPS with client certificate" --> alb
-    alb -- "invokes alias" --> api
-    api -- "client allowlist" --> vpce
-    probe -- "client credentials" --> vpce
-  end
-
-  s3["S3 CA bundle<br/>versioned"] --> ts["ALB trust store"]
-  ts --> alb
-  cd["CodeDeploy canary<br/>BeforeAllowTraffic hook"] -- "shifts alias weights" --> api
-  alb -- "access and connection logs" --> logs["CloudWatch Logs<br/>KMS encrypted"]
-  api -- "structured access log" --> logs
-  alarms["CloudWatch alarms"] -- "notify" --> sns["SNS email"]
-  alarms -- "stop and roll back" --> cd
-```
-
 A request takes this path:
 
 1. The client resolves `api.dev.sehindemi-tech.internal` in the private hosted zone, which aliases the internal ALB.
